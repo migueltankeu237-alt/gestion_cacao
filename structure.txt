@@ -1,0 +1,17 @@
+/cacao_gestion
+│── index.php        (Connexion)
+│── register.php     (Inscription)
+│── dashboard.php    (Tableau de bord)
+│── recoltes.php     (Gestion des récoltes)
+│── ventes.php       (Gestion des ventes)
+│── stats.php        (Statistiques)
+│── profil.php       (Profil utilisateur)
+│── logout.php       (Déconnexion)
+│
+├── /assets
+│   ├── css/style.css
+│   └── js/script.js
+│
+└── /includes
+    ├── db.php       (Connexion MySQL)
+    └── header.php   (Menu)

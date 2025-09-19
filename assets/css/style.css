@@ -1,0 +1,337 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Styles pour le mode clair (par défaut) avec arrière-plan animé */
+body {
+    color: #333;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Animation du dégradé */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ======================== */
+/* Styles de la navigation */
+/* ======================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    bottom:580px;
+    background-color:#007bff;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+    z-index: 1000;
+}
+
+/* Changement de couleur au scroll */
+nav.scrolled {
+    background-color: rgba(0, 0, 255, 0.7);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles des liens */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Styles pour le survol et le lien actif */
+nav a:hover,
+nav a.active {
+    transform: translateY(-5px);
+    color: #ffd700;
+}
+
+nav a i {
+    margin-right: 5px;
+}
+
+/* Bouton pour le mode sombre */
+.nav-btn {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+    color: #ffd700;
+}
+
+/* Styles du bouton de déconnexion */
+.logout {
+    color: #ff4d4f;
+    border: 2px solid #ff4d4f;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.logout:hover {
+    background-color: #ff4d4f;
+    color: white;
+}
+
+/* ======================== */
+/* Styles du sélecteur de langues */
+/* ======================== */
+.lang-selector {
+    margin: 0 15px;
+}
+
+.lang-selector select {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.lang-selector select:focus {
+    outline: none;
+}
+
+/* ======================== */
+/* Styles pour le mode sombre */
+/* ======================== */
+body.dark-mode {
+    background: #121212; /* Fond uni pour le mode sombre */
+    color: #f4f4f4;
+    animation: none; /* Désactiver l'animation pour le mode sombre */
+}
+
+body.dark-mode nav {
+    background-color: #1e1e1e;
+}
+
+body.dark-mode nav a,
+body.dark-mode .nav-btn,
+body.dark-mode .lang-selector select {
+    color: #f4f4f4;
+}
+
+body.dark-mode nav.scrolled {
+    background-color: rgba(30, 30, 30, 0.7);
+}
+
+body.dark-mode .card,
+body.dark-mode .form_container,
+body.dark-mode form {
+    background: #1e1e1e;
+    color: #f4f4f4;
+    box-shadow: 0 2px 5px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .form_connection_inscription input {
+    background-color: #333;
+    color: #f4f4f4;
+    border-color: #555;
+}
+
+body.dark-mode h2, 
+body.dark-mode p {
+    color: #f4f4f4;
+}
+
+body.dark-mode a {
+    color: #ffd700;
+}
+
+body.dark-mode table {
+    background-color: #1e1e1e;
+    color: #f4f4f4;
+    border-collapse: collapse;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+    border-color: #555;
+}
+
+body.dark-mode th {
+    background: #007bff; /* Assurer une bonne visibilité du bleu */
+}
+
+section {
+    margin-top:80px;
+}
+
+/* Conteneur principal */
+.container {
+    padding: 20px;
+    flex: 1;
+}
+
+/* Formulaires */
+form {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+}
+form h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #1877f2;
+}
+form input, form button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+form input:focus {
+    border-color: #1877f2;
+    outline: none;
+}
+form button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+form button:hover {
+    background: #145dbf;
+}
+
+/* Cartes */
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.error{
+    color: red;
+    text-align: center;
+}
+a {
+    text-decoration: none;
+    color: #1877f2;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #1877f2;
+    color: white;
+}
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Responsive */
+/* Styles pour l'icône hamburger */
+.fa-bars {
+    display: none; /* Cachez l'icône par défaut sur les grands écrans */
+    color: white;
+    font-size: 2rem;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    cursor: pointer;
+}
+
+/* Styles de la navigation pour les petits écrans */
+
+    /* ... (votre code existant) ... */
+    
+    /* Styles pour la version mobile */
+    @media (max-width: 900px) {
+        /* Affichez l'icône hamburger sur les petits écrans */
+        .fa-bars {
+            display: block; 
+        }
+
+        /* Styles par défaut du menu (caché) */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: 70%;
+            background-color: #1a1a1a;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 30px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        /* Classe pour le menu actif (visible) */
+        nav.nav-active {
+            transform: translateX(0);
+        }
+
+        /* Styles des liens du menu pour les petits écrans */
+        nav a,
+        nav .nav-btn,
+        nav .lang-selector {
+            margin: 15px 0;
+        }
+
+        nav .entete {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav .entete a {
+            font-size: 1.2rem;
+        }
+    }
